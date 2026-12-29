@@ -13,34 +13,43 @@ npm run build      # writes the static site to dist/
 npm run preview    # serves dist/ to check the build
 ```
 
-## Where to change things
+## Edit content without code (Pages CMS)
 
-All content lives in `src/data/`. You rarely need to touch the page files.
+Once the repository is on GitHub:
+
+1. Go to https://app.pagescms.org and sign in with GitHub.
+2. Install the Pages CMS GitHub App on your account (it asks the first time) and give it access to this repository.
+3. Open the repository. The sidebar shows **Profile & links**, **Skills**, **Projects** and **Journey**.
+4. Change anything (slider levels, profile photo, about text, projects, links) and choose **Save**.
+
+Each save is a commit to `main`. The GitHub Actions workflow then rebuilds and redeploys the site, which takes about a minute. Uploaded images go to `public/media/`. The editor is configured in `.pages.yml`.
+
+## Where the content lives
+
+All editable content is JSON in `src/content/`. The CMS edits these files, and you can also edit them by hand.
 
 | What | File |
 |---|---|
-| Name, one-line focus, about text, email/LinkedIn/GitHub, photo, resume link | `src/data/site.ts` |
-| **Skill levels (sliders)** | `src/data/skills.ts`: set `level` (0–100) for each skill. **The current values are placeholders (all 70); set your own before publishing.** Labels (Learning / Working / Strong / Expert) come from `levelLabel()` in the same file. |
-| Projects (home page summary + case-study page) | `src/data/projects.ts` |
-| Experience and education | `src/data/journey.ts` |
-| Colours, type sizes, spacing | `src/styles/global.css` (the `:root` block at the top; dark mode below it) |
-| Particle shapes | `src/scripts/shapes.ts` |
-| Particle engine (morph, rotation, hold zone, captions) | `src/scripts/particles.ts` |
+| Name, focus line, about text, photo, email/LinkedIn/GitHub, resume | `src/content/site.json` |
+| **Skill levels (sliders)**: `level` is 0–100 per skill. **The current values are placeholders (all 70); set your own.** | `src/content/skills.json` |
+| Projects (home summary and case-study page) | `src/content/projects.json` |
+| Experience and education | `src/content/journey.json` |
+| Colours, type sizes, spacing | `src/styles/global.css` |
+| Particle shapes / engine | `src/scripts/shapes.ts`, `src/scripts/particles.ts` |
+
+`src/data/*.ts` only add types and defaults on top of the JSON. Labels for the slider levels (Learning / Working / Strong / Expert) come from `levelLabel()` in `src/data/skills.ts`.
 
 ### Add your photo
 
-1. Put the image in `public/media/`, e.g. `public/media/saketh.jpg` (portrait, about 4:5, at least 440×550).
-2. In `src/data/site.ts` set `photo: 'media/saketh.jpg'`.
-
-Until then the About section shows your initials.
+In the CMS: **Profile & links → Profile photo**, upload, Save. By hand: put the file in `public/media/` and set `"photo": "/media/your-file.jpg"` in `site.json`. While it's empty, the About section shows your initials.
 
 ### Add a resume download
 
-The resume PDF you have includes your phone number, so it is not on the site. To offer one, export a version without the phone number, put it in `public/`, and set `links.resume` in `src/data/site.ts` to its file name. A "Resume (PDF)" button then appears in Contact.
+The resume PDF you have includes your phone number, so it isn't on the site. Upload a version without it under **Profile & links → Links → Resume PDF**, and a "Resume (PDF)" button appears in Contact.
 
 ### Add or change a project
 
-Add an object to the `projects` array in `src/data/projects.ts`. Its page is generated at `/projects/<slug>/`. Put images and videos in `public/media/` and give the paths without a leading slash. `compare` bars only accept real numbers from your results.
+In the CMS: **Projects**, add an entry, fill in the title, slug and so on. Its page is generated at `/projects/<slug>/`. Only enter real numbers in the before/after bars.
 
 ### How the particle animation works
 
@@ -56,12 +65,14 @@ To add a shape, write a function in `shapes.ts`, register it in `SHAPES`, and us
 
 ## Deploy to GitHub Pages
 
-1. Create a GitHub repository and push this folder to its `main` branch.
-   - Name it `<your-username>.github.io` to serve at `https://<your-username>.github.io/`.
-   - Any other name serves at `https://<your-username>.github.io/<repo-name>/`. The workflow sets the base path for you.
+1. Push this folder to the `main` branch of `saketh-kuppili.github.io` (serves at https://saketh-kuppili.github.io/). Any other repository name serves at `https://saketh-kuppili.github.io/<repo-name>/`; the workflow sets the base path for you.
 2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
 3. Every push to `main` builds and deploys the site (`.github/workflows/deploy.yml`).
 
 ## Credits
 
 Project figures and the Hurricane Melissa loop come from the project repositories at github.com/saketh-kuppili. Team projects are credited on their pages.
+
+## Custom domain later (optional)
+
+A domain like `saketh-kuppili.com` costs about $10–12 a year from a registrar such as Cloudflare or Porkbun. After buying it, add it under **Settings → Pages → Custom domain** in the repository and follow GitHub's DNS instructions. Nothing in the code changes.

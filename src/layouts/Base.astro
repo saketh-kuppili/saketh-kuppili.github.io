@@ -1,0 +1,39 @@
+---
+import '@fontsource-variable/geist';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import { site } from '../data/site';
+
+interface Props { title?: string; description?: string }
+const { title, description = `${site.name}: ${site.role}. ${site.focus}` } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.role}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href={`data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0066cc"/><text x="32" y="42" font-family="-apple-system,Segoe UI,sans-serif" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">${site.initials}</text></svg>`)}`} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Nav />
+    <slot />
+    <footer class="footer">
+      <div class="col">
+        <span>© {new Date().getFullYear()} {site.name}</span>
+        <span>Built with Astro. Particle field drawn on a 2D canvas.</span>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,145 @@
+---
+import Base from '../../layouts/Base.astro';
+import Stage from '../../components/Stage.astro';
+import Icon from '../../components/Icon.astro';
+import { projects, type Project } from '../../data/projects';
+import { url } from '../../scripts/url';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({
+    params: { slug: p.slug },
+    props: { project: p, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+interface Props { project: Project; next: Project }
+const { project: p, next } = Astro.props;
+
+const fmt = (v: number, unit: string) => (unit === '%' ? `${v}%` : `${v} ${unit}`);
+---
+<Base title={p.title} description={`${p.title}: ${p.oneLine}`}>
+  <main id="main">
+    <section class="case-hero" data-case-shape data-shape={p.shape} aria-labelledby="case-title">
+      <Stage selector="[data-case-shape]" caption={false} />
+      <div class="col">
+        <div class="text" style="position:relative;z-index:1">
+          <a class="back" href={url('#work')}><Icon name="arrow" size={14} /> All projects</a>
+          <h1 id="case-title">{p.title}</h1>
+          <p class="sub lead" style="margin-top:0.6rem">{p.short}</p>
+          <p class="lead" style="margin-top:1.5rem;color:var(--ink)">{p.oneLine}</p>
+          <p class="proof">
+            <span class="proof-value">{p.metric.value}</span>
+            <span class="proof-label">{p.metric.label}</span>
+          </p>
+          <ul class="chips" aria-label="Built with">{p.stack.map((s) => <li>{s}</li>)}</ul>
+          <div class="actions" style="display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem">
+            <a class="btn btn-primary" href={p.repo} target="_blank" rel="noopener">
+              View code on GitHub <Icon name="external" size={15} /><span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </div>
+          {p.team && <p class="case-meta">{p.team}</p>}
+        </div>
+      </div>
+    </section>
+
+    {p.video && (
+      <section class="case-section band" aria-label="Demo">
+        <div class="col">
+          <figure class="figure">
+            <div class="figure-frame">
+              <video autoplay muted loop playsinline preload="metadata" poster={url(p.video.poster)} width="1600" height="1008" aria-label={p.video.alt} data-autoplay>
+                <source src={url(p.video.webm)} type="video/webm" />
+                <source src={url(p.video.mp4)} type="video/mp4" />
+              </video>
+            </div>
+            <figcaption>{p.video.caption}</figcaption>
+          </figure>
+        </div>
+      </section>
+    )}
+
+    <section class="case-section" aria-labelledby="problem-title">
+      <div class="col">
+        <h2 id="problem-title">The problem</h2>
+        <p class="case-prose">{p.problem}</p>
+      </div>
+    </section>
+
+    <section class="case-section band" aria-labelledby="approach-title">
+      <div class="col">
+        <h2 id="approach-title">What I built</h2>
+        <ol class="steps">{p.approach.map((a) => <li>{a}</li>)}</ol>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="results-title">
+      <div class="col">
+        <h2 id="results-title">Results</h2>
+        <ul class="results">{p.results.map((r) => <li>{r}</li>)}</ul>
+
+        {p.compare.length > 0 && (
+          <div class="compare-grid">
+            {p.compare.map((c) => {
+              const max = Math.max(...c.bars.map((b) => b.value));
+              return (
+                <div class="compare">
+                  <h3>{c.title}</h3>
+                  <p class="hint">{c.better === 'lower' ? 'Lower is better' : 'Higher is better'}</p>
+                  <ul class="bars">
+                    {c.bars.map((b) => (
+                      <li>
+                        <div class="bar-head">
+                          <span>{b.label}</span>
+                          <span class="num">{fmt(b.value, c.unit)}</span>
+                        </div>
+                        <div class="bar-track" aria-hidden="true">
+                          <div class:list={['bar-fill', { hi: b.highlight }]} style={`--w:${(b.value / max) * 100}%`}></div>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </section>
+
+    {p.figures.length > 0 && (
+      <section class="case-section band" aria-labelledby="figures-title">
+        <div class="col">
+          <h2 id="figures-title">{p.figures.length === 1 ? 'From the project' : 'Figures'}</h2>
+          {p.figures.map((f) => (
+            <figure class="figure">
+              <div class="figure-frame">
+                <img src={url(f.src)} alt={f.alt} width={f.width} height={f.height} loading="lazy" decoding="async" />
+              </div>
+              <figcaption>{f.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="case-section" aria-label="Next project">
+      <div class="col">
+        <a class="next" href={url(`projects/${next.slug}/`)}>
+          <span class="label">Next project</span><br />
+          <span class="title">{next.title} <Icon name="arrow" size={28} /></span>
+        </a>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<script>
+  // Respect reduced motion: don't autoplay demo loops.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((v) => {
+      v.removeAttribute('autoplay');
+      v.pause();
+      v.controls = true;
+    });
+  }
+</script>

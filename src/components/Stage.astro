@@ -1,0 +1,23 @@
+---
+// The pinned particle canvas. Sections with data-shape / data-cap drive it.
+// `selector` limits which elements count (the project pages use one section).
+interface Props { selector?: string; caption?: boolean }
+const { selector = '[data-shape]', caption = true } = Astro.props;
+---
+<div class="stage" aria-hidden="true" data-stage data-selector={selector}>
+  <canvas></canvas>
+  {caption && <p class="stage-cap" data-stage-cap></p>}
+</div>
+
+<script>
+  import { initParticles } from '../scripts/particles';
+  for (const stage of document.querySelectorAll<HTMLElement>('[data-stage]')) {
+    const canvas = stage.querySelector('canvas');
+    if (canvas) {
+      initParticles(canvas, {
+        sectionSelector: stage.dataset.selector,
+        caption: stage.querySelector<HTMLElement>('[data-stage-cap]'),
+      });
+    }
+  }
+</script>

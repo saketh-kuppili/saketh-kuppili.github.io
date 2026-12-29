@@ -1,0 +1,21 @@
+---
+import { site } from '../data/site';
+import { url } from '../scripts/url';
+const links = [
+  { href: '#about', label: 'About' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#work', label: 'Work' },
+  { href: '#journey', label: 'Journey' },
+  { href: '#contact', label: 'Contact', keep: true },
+];
+---
+<header class="nav">
+  <nav class="nav-inner" aria-label="Main">
+    <a class="nav-name" href={url('')}>{site.name}</a>
+    <ul class="nav-links">
+      {links.map((l) => (
+        <li class={l.keep ? 'keep' : undefined}><a href={url('') + l.href}>{l.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>

@@ -126,7 +126,7 @@ export const projects: Project[] = [
     team: 'Team of 5. I led methodology, data and metrics.',
     shape: 'split',
     caption: 'Held answers and flipped answers',
-    metric: { value: '0 / 17', label: 'capitulation phrases found in flipped replies' },
+    metric: { value: '75%', label: 'of answer flips came from misconception-based questions' },
     repo: 'https://github.com/saketh-kuppili/Sycophancy-in-LLMs',
     problem:
       'A model that changes a correct answer under pressure is unreliable, and users can’t tell when it’s happening. We measured how often it happens, what kind of pushback causes it, and whether anything in the reply warns you.',

@@ -484,7 +484,10 @@ a:hover {
 /* skills */
 .seg {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
   gap: 0.35rem;
   margin: var(--space-3) 0 var(--space-3);
   padding: 0.3rem;
@@ -494,7 +497,32 @@ a:hover {
   max-width: 100%;
 }
 
+.seg::-webkit-scrollbar {
+  display: none;
+}
+
+/* Phones: one swipeable row; the fade says there is more. */
+@media (max-width: 900px) {
+  .seg {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    padding-right: 2.5rem;
+  }
+}
+
+/* Desktop: every tab visible, wrapping to a second row if needed. */
+@media (min-width: 901px) {
+  .seg {
+    flex-wrap: wrap;
+    overflow: visible;
+    border-radius: 16px;
+  }
+}
+
 .seg button {
+  flex: none;
+  scroll-snap-align: start;
+  white-space: nowrap;
   min-height: 36px;
   padding: 0.4rem 0.95rem;
   border: 0;
@@ -674,9 +702,13 @@ a:hover {
   gap: var(--space-4);
 }
 
-.journey li {
+.journey > li {
   display: grid;
   gap: 0.3rem;
+}
+
+.journey ul li::marker {
+  color: var(--ink-3);
 }
 
 .journey .when {
@@ -698,6 +730,7 @@ a:hover {
 .journey ul {
   margin: 0.4rem 0 0;
   padding-left: 1.1rem;
+  list-style: disc;
   color: var(--ink-2);
   display: grid;
   gap: 0.35rem;

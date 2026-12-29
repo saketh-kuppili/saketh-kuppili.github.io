@@ -59,19 +59,35 @@ function sphere(): Shape {
   return s;
 }
 
-/** Torus: the about section. */
+/** Torus on a regular 75 × 12 grid: the about section. */
 function ring(): Shape {
   const s = make();
   const R = 0.72;
-  const r0 = 0.24;
+  const r0 = 0.2;
+  const around = 75;
+  const tube = N / around; // 12
   for (let i = 0; i < N; i++) {
-    const u = (i / N) * Math.PI * 2;
-    const v = GOLDEN * i * 7;
+    const u = ((i % around) / around) * Math.PI * 2;
+    const v = (Math.floor(i / around) / tube) * Math.PI * 2;
     const x = (R + r0 * Math.cos(v)) * Math.cos(u);
     const z = (R + r0 * Math.cos(v)) * Math.sin(u);
     const y = r0 * Math.sin(v);
     const c = Math.cos(u) > 0.7 ? 1 : Math.cos(u) < -0.85 ? 2 : 0;
     set(s, i, x, y, z, c);
+  }
+  return s;
+}
+
+/** Five clusters, one per project to come: the work introduction. */
+function constellation(): Shape {
+  const s = make();
+  const r = rng(29);
+  const per = N / 5;
+  for (let i = 0; i < N; i++) {
+    const k = Math.floor(i / per);
+    const a = -Math.PI / 2 + (k / 5) * Math.PI * 2;
+    const [dx, dy, dz] = ball(r, 0.2);
+    set(s, i, Math.cos(a) * 0.66 + dx, -Math.sin(a) * 0.66 + dy, dz * 0.8, k % 3);
   }
   return s;
 }
@@ -305,6 +321,7 @@ function wave(): Shape {
 export const SHAPES: Record<string, () => Shape> = {
   sphere,
   ring,
+  constellation,
   network,
   storm,
   split,

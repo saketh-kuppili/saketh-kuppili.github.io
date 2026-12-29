@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-29T21:02:16.196141Z",
+  "title": "Design System: Saketh Kuppili — Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "signal-blue": {
+        "role": "primary",
+        "displayName": "Signal Blue",
+        "canonical": "#0066cc",
+        "tonalRamp": [
+          "#00264d",
+          "#003a75",
+          "#004f9e",
+          "#0066cc",
+          "#2b85e0",
+          "#6aa9eb",
+          "#a9cdf4",
+          "#e3effc"
+        ]
+      },
+      "particle-violet": {
+        "role": "secondary",
+        "displayName": "Particle Violet",
+        "canonical": "#7a4cd9",
+        "tonalRamp": [
+          "#2a1550",
+          "#3f2178",
+          "#5733a8",
+          "#7a4cd9",
+          "#9573e3",
+          "#b39cec",
+          "#d3c6f5",
+          "#efe9fc"
+        ]
+      },
+      "particle-ember": {
+        "role": "tertiary",
+        "displayName": "Particle Ember",
+        "canonical": "#e8572a",
+        "tonalRamp": [
+          "#4d1606",
+          "#78230b",
+          "#a83411",
+          "#e8572a",
+          "#ee7d59",
+          "#f4a68b",
+          "#f9cfbf",
+          "#fdeee8"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1d1d1f",
+        "tonalRamp": [
+          "#1d1d1f",
+          "#323236",
+          "#4a4a4f",
+          "#5f5f64",
+          "#86868b",
+          "#b0b0b5",
+          "#e3e3e8",
+          "#fbfbfd"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name in the hero and the contact headline."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section and project titles, proof numbers."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Role line under the name."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The sentence under each heading; case-study prose."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "About text and journey points."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Nav, chips, tabs, captions, dates."
+      }
+    },
+    "shadows": [
+      {
+        "name": "segment-lift",
+        "value": "0 1px 2px rgba(0,0,0,0.08), 0 3px 10px rgba(0,0,0,0.06)",
+        "purpose": "Selected segment in the skills control; the only shadow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "All UI transitions."
+      },
+      {
+        "name": "press",
+        "value": "scale(0.97) 120ms",
+        "purpose": "Button press feedback."
+      },
+      {
+        "name": "meter-fill",
+        "value": "scaleX 900ms ease-out, 45ms stagger",
+        "purpose": "Skill meters on first view."
+      },
+      {
+        "name": "particle-morph",
+        "value": "smoothstep, 30% hold zone",
+        "purpose": "Canvas shape transitions driven by scroll."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stage-split",
+        "value": "901px"
+      },
+      {
+        "name": "nav-compact",
+        "value": "720px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action per section.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">See my work</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:.45em;min-height:44px;padding:.6rem 1.25rem;border-radius:999px;font:550 1rem/1 'Geist Variable',-apple-system,sans-serif;border:1px solid transparent;text-decoration:none;transition:transform 120ms cubic-bezier(.22,1,.36,1),background-color 200ms}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid #0066cc;outline-offset:3px}.ds-btn-primary{background:#0066cc;color:#fff}.ds-btn-primary:hover{background:color-mix(in srgb,#0066cc 88%,#1d1d1f)}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary action beside a primary.",
+      "html": "<a class=\"ds-btn ds-btn-quiet\" href=\"#\">Email me</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;min-height:44px;padding:.6rem 1.25rem;border-radius:999px;font:550 1rem/1 'Geist Variable',-apple-system,sans-serif;text-decoration:none;transition:transform 120ms,background-color 200ms}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid #0066cc;outline-offset:3px}.ds-btn-quiet{color:#0066cc;border:1px solid rgba(0,102,204,.45);background:transparent}.ds-btn-quiet:hover{background:rgba(0,102,204,.1)}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Built-with tags.",
+      "html": "<span class=\"ds-chip\">PyTorch</span>",
+      "css": ".ds-chip{display:inline-block;padding:.25rem .7rem;border-radius:999px;background:#f2f2f5;color:#5f5f64;font:400 .875rem/1.35 'Geist Variable',-apple-system,sans-serif}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "custom",
+      "refersTo": "segmented-control",
+      "description": "Skill-area tabs.",
+      "html": "<div class=\"ds-seg\" role=\"tablist\"><button class=\"ds-seg-on\" role=\"tab\" aria-selected=\"true\">AI agents &amp; LLMs</button><button role=\"tab\" aria-selected=\"false\">Machine learning</button></div>",
+      "css": ".ds-seg{display:inline-flex;gap:.35rem;padding:.3rem;background:#f2f2f5;border-radius:999px}.ds-seg button{min-height:36px;padding:.4rem .95rem;border:0;border-radius:999px;background:transparent;color:#5f5f64;font:550 .875rem/1 'Geist Variable',-apple-system,sans-serif;cursor:pointer}.ds-seg button:hover{color:#1d1d1f}.ds-seg button:focus-visible{outline:2px solid #0066cc;outline-offset:2px}.ds-seg .ds-seg-on{background:#fff;color:#1d1d1f;box-shadow:0 1px 2px rgba(0,0,0,.08),0 3px 10px rgba(0,0,0,.06)}"
+    },
+    {
+      "name": "Skill Meter",
+      "kind": "custom",
+      "refersTo": "meter-track",
+      "description": "Owner-set proficiency slider.",
+      "html": "<div class=\"ds-meter\"><div class=\"ds-meter-head\"><span>PyTorch</span><span class=\"ds-meter-lvl\">Strong</span></div><div class=\"ds-track\" role=\"meter\" aria-valuenow=\"70\" aria-valuemin=\"0\" aria-valuemax=\"100\"><div class=\"ds-fill\" style=\"width:70%\"></div></div></div>",
+      "css": ".ds-meter{font:550 1rem/1.4 'Geist Variable',-apple-system,sans-serif;color:#1d1d1f;width:320px}.ds-meter-head{display:flex;justify-content:space-between;margin-bottom:.45rem}.ds-meter-lvl{font-size:.875rem;color:#6b6b70;font-weight:400}.ds-track{height:6px;border-radius:999px;background:#e3e3e8;overflow:hidden}.ds-fill{height:100%;border-radius:inherit;background:#0066cc}"
+    },
+    {
+      "name": "Compare Card",
+      "kind": "card",
+      "refersTo": "compare-card",
+      "description": "Before/after bars on case studies.",
+      "html": "<div class=\"ds-cmp\"><h3>Answer accuracy</h3><p>Higher is better</p><div class=\"ds-row\"><span>Baseline</span><b>21.9%</b></div><div class=\"ds-bar\"><i style=\"width:21.9%\"></i></div><div class=\"ds-row\"><span>ClearBill</span><b>100%</b></div><div class=\"ds-bar\"><i class=\"hi\" style=\"width:100%\"></i></div></div>",
+      "css": ".ds-cmp{padding:1.5rem;border-radius:22px;background:#fff;border:1px solid rgba(0,0,0,.1);font-family:'Geist Variable',-apple-system,sans-serif;width:340px}.ds-cmp h3{margin:0;font-size:1rem;font-weight:600;color:#1d1d1f}.ds-cmp p{margin:.2rem 0 1rem;font-size:.875rem;color:#6b6b70}.ds-row{display:flex;justify-content:space-between;font-size:.875rem;color:#5f5f64;margin:.6rem 0 .35rem}.ds-row b{color:#1d1d1f}.ds-bar{height:10px;border-radius:999px;background:#e3e3e8;overflow:hidden}.ds-bar i{display:block;height:100%;border-radius:inherit;background:#6b6b70}.ds-bar i.hi{background:#0066cc}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Living Diagram",
+    "keyCharacteristics": [
+      "One pinned, scroll-driven canvas; text column on the left, field on the right (full width and faint behind text on phones).",
+      "Restrained neutrals plus one committed blue; particle colours read from CSS variables and follow light and dark mode.",
+      "Geist at confident display sizes with tight tracking; generous vertical space between chapters.",
+      "Pills for every control; 22px radius for every framed surface."
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "Signal Blue is the only UI colour. Violet and ember exist only as particles.",
+        "section": "colors"
+      },
+      {
+        "name": "The Canvas Reads the Palette Rule",
+        "body": "Particle colours are never hard-coded in script; change `--p1`…`--p4` and the field follows, in both schemes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Weight, Not Colour Rule",
+        "body": "Hierarchy comes from size and weight. No gradient text, no coloured headings.",
+        "section": "typography"
+      }
+    ],
+    "overview": "One object narrates the page. A field of 900 particles is pinned beside the text and re-forms into each idea: a sphere for the opening, a torus for the person, a layered network for skills, then one shape per project (a storm spiral, held-versus-flipped clusters, a routing graph, two hemispheres, six transformer blocks), a path for the journey and a calm plane for contact. Everything else steps back, the way an Apple product page steps back from the phone it is selling.\n\nThe page is quiet by design: near-white paper, near-black ink, one signal blue. Type carries the hierarchy through size and weight alone, never through colour or decoration. Numbers are the loudest thing in each project because the product is proof: every claim on the page is a measurement the visitor can check.",
+    "dos": [
+      "**Do** give every new home section a `data-shape` and a `data-cap` that describes the shape, not the nav label.",
+      "**Do** keep one shape per idea; a new section earns a new shape in `shapes.ts` rather than reusing the previous one.",
+      "**Do** lead each project with one real number in Signal Blue, with its denominator in the label.",
+      "**Do** use Band Grey alternation only on case-study pages, where no canvas sits behind the sections."
+    ],
+    "donts": [
+      "**Don't** put opaque backgrounds on home chapters; they would hide the fixed stage.",
+      "**Don't** add a second UI accent or use particle violet or ember on text or controls.",
+      "**Don't** add eyebrow labels above headings, section numbers, or grids of equal cards.",
+      "**Don't** invent metrics, logos or testimonials; every figure comes from the owner’s resume or project repositories."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "b480f4eb8438fb1d794ea9d38029be98ca34140a66393b6529aee00c677dc762"
+  }
+}

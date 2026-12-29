@@ -18,7 +18,7 @@ type Options = {
 };
 
 // Extra X-axis tilt per shape, so flat shapes are seen from a good angle.
-const TILT: Record<string, number> = { split: -0.2, brain: 0.15, storm: 0.95, wave: 0.62, layers: 0.28, path: 0.2, router: 0.12, network: 0.1 };
+const TILT: Record<string, number> = { ring: 0.75, constellation: -0.32, split: -0.2, brain: 0.15, storm: 0.95, wave: 0.62, layers: 0.28, path: 0.2, router: 0.12, network: 0.1 };
 const BASE_TILT = 0.32;
 // Preferred Y-axis angle per shape when its section is centred (radians).
 const YAW: Record<string, number> = { brain: 0, split: 0.1, router: -0.15, layers: 0.6, wave: 0.785 };

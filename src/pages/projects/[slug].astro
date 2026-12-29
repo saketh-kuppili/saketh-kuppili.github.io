@@ -23,7 +23,7 @@ const fmt = (v: number, unit: string) => (unit === '%' ? `${v}%` : `${v} ${unit}
       <Stage selector="[data-case-shape]" caption={false} />
       <div class="col">
         <div class="text" style="position:relative;z-index:1">
-          <a class="back" href={url('#work')}><Icon name="arrow" size={14} /> All projects</a>
+          <a class="back" href={url('') + '#work'}><Icon name="arrow" size={14} /> All projects</a>
           <h1 id="case-title">{p.title}</h1>
           <p class="sub lead" style="margin-top:0.6rem">{p.short}</p>
           <p class="lead" style="margin-top:1.5rem;color:var(--ink)">{p.oneLine}</p>
